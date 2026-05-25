@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamaStar | Messages personnalisés de vos célébrités préférées</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-white font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-800/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showSection('home')">
+                    <i class="fa-solid fa-star text-amber-500 text-2xl animate-pulse"></i>
+                    <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">SamaStar</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('home')" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-700 transition">Accueil</button>
+                    <button onclick="showSection('dashboard')" class="relative px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-700 transition">
+                        Mes Commandes
+                        <span id="order-badge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold text-slate-900">0</span>
+                    </button>
+                    <button class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-full text-sm transition">S'inscrire</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN HOME SECTION -->
+    <div id="home-section">
+        <!-- Hero & Real-time Live Preview Layout -->
+        <header class="relative bg-gradient-to-b from-slate-800 to-slate-900 py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Side: Copy -->
+                <div>
+                    <span class="inline-block bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full mb-4">
+                        La plateforme #1 en Afrique de l'Ouest
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-6">
+                        Messages personnalisés de vos <span class="text-amber-500">célébrités</span> préférées
+                    </h1>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                        Commandez une vidéo unique pour un anniversaire, encouragement ou événement spécial. Recevez un message direct de votre star préférée en Afrique livré en 48h.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#catalogue" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/20 transition transform active:scale-98 text-center">
+                            Demander une vidéo
+                        </a>
+                        <a href="#comment-ca-marche" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-4 rounded-xl border border-slate-700 transition text-center">
+                            Comment ça marche
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Real-time Live Simulation Card (As Requested!) -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white font-bold text-xs uppercase px-3 py-1 rounded-bl-xl tracking-wider animate-pulse flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-white rounded-full"></span> Nouvelle commande
+                    </div>
+                    <p class="text-xs text-slate-400 mb-4"><i class="fa-regular fa-clock mr-1"></i> Il y a 2 minutes</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold tracking-wider block mb-1">Votre Message</span>
+                            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-300 italic text-sm">
+                                "Dis bonjour à mon ami Ibrahima pour son anniversaire, il est fan de toi depuis toujours !"
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold tracking-wider block mb-1">Célébrité Sélectionnée</span>
+                            <div class="flex items-center justify-between bg-slate-900/50 border border-slate-700/50 rounded-xl p-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-amber-500/20 rounded-full flex items-center justify-center text-amber-500 font-bold">WS</div>
+                                    <div>
+                                        <h5 class="font-bold text-sm">Wally Seck</h5>
+                                        <p class="text-xs text-slate-400">Musique</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-500 font-black text-sm">15 000 FCFA</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <button onclick="scrollToCatalogue()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm py-2.5 rounded-lg transition">Confirmer</button>
+                            <button onclick="scrollToCatalogue()" class="bg-slate-700 hover:bg-slate-600 text-slate-300 font-bold text-sm py-2.5 rounded-lg transition">Modifier</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Metrics Stats Counter Banner -->
+        <section class="bg-slate-800 border-y border-slate-700 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-amber-500">120+</h3>
+                    <p class="text-sm text-slate-400 mt-1">Célébrités disponibles</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-amber-500">8 000+</h3>
+                    <p class="text-sm text-slate-400 mt-1">Vidéos livrées</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-amber-500">48h</h3>
+                    <p class="text-sm text-slate-400 mt-1">Délai de livraison</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-black text-amber-500">98%</h3>
+                    <p class="text-sm text-slate-400 mt-1">Clients satisfaits</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celebrity Catalog Grid -->
+        <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-3xl font-black tracking-tight">Célébrités populaires</h2>
+                    <p class="text-slate-400 text-sm mt-1">Choisissez votre star préférée pour envoyer votre force ou message unique.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-slate-500 text-sm"></i>
+                        <input type="text" id="catalog-search" onkeyup="filterCatalog()" placeholder="Rechercher une star..." class="bg-transparent border-none text-sm text-white focus:outline-none w-40 sm:w-56">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Tabs Quick Actions -->
+            <div class="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
+                <button onclick="filterCategory('all')" class="cat-btn bg-amber-500 text-slate-950 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition">Voir tout</button>
+                <button onclick="filterCategory('Lutte')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition">Lutte Sénégalaise</button>
+                <button onclick="filterCategory('Musique')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition">Musique</button>
+                <button onclick="filterCategory('Politique')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition">Politique</button>
+            </div>
+
+            <!-- Injecting Cards Array Grid items -->
+            <div id="stars-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                <!-- Javascript will load records dynamic matching target dataset here -->
+            </div>
+        </section>
+
+        <!-- "Comment ça marche?" Explainer Layout -->
+        <section id="comment-ca-marche" class="bg-slate-800/40 border-t border-slate-800 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-black text-center mb-12">Comment ça marche?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl relative text-center">
+                        <div class="w-12 h-12 bg-amber-500 text-slate-950 font-black rounded-full flex items-center justify-center text-lg mx-auto mb-4 shadow-md">1</div>
+                        <h4 class="font-bold text-xl mb-2">Choisissez votre célébrité</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Parcourez notre catalogue de 120+ stars africaines. Filtrez par catégorie, prix ou disponibilité.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl relative text-center">
+                        <div class="w-12 h-12 bg-amber-500 text-slate-950 font-black rounded-full flex items-center justify-center text-lg mx-auto mb-4 shadow-md">2</div>
+                        <h4 class="font-bold text-xl mb-2">Personnalisez votre message</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">Rédigez votre message et précisez l'occasion: anniversaire, encouragement, félicitations...</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl relative text-center">
+                        <div class="w-12 h-12 bg-amber-500 text-slate-950 font-black rounded-full flex items-center justify-center text-lg mx-auto mb-4 shadow-md">3</div>
+                        <h4 class="font-bold text-xl mb-2">Recevez votre vidéo</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">La célébrité enregistre votre vidéo personnalisée et vous la remet sous 48 heures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MOCK ORDERS DASHBOARD SECTION -->
+    <div id="dashboard-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-3xl font-black mb-2">Mes Commandes</h2>
+        <p class="text-slate-400 text-sm mb-8">Suivez le statut de vos demandes de vidéos personnalisées en temps réel.</p>
+        
+        <div id="orders-list-wrapper" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Dynamic order item elements inject here -->
+            <div id="empty-dashboard-state" class="col-span-full text-center py-16 text-slate-500">
+                <i class="fa-solid fa-receipt text-6xl mb-4 text-slate-700"></i>
+                <p class="text-lg">Aucune commande passée pour le moment.</p>
+                <button onclick="showSection('home')" class="text-amber-500 font-bold hover:underline mt-2 text-sm">Parcourir les stars de la plateforme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM BOOKING DIALOG MODAL MAP -->
+    <div id="booking-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="flex items-center gap-4 mb-6">
+                <div id="modal-avatar-fallback" class="w-14 h-14 bg-gradient-to-tr from-amber-500 to-orange-600 rounded-full flex items-center justify-center font-black text-slate-950 text-xl shadow-md"></div>
+                <div>
+                    <span id="modal-star-tag" class="text-[10px] font-bold uppercase tracking-widest bg-slate-700 px-2 py-0.5 rounded text-slate-300"></span>
+                    <h3 class="text-xl font-bold mt-0.5">Commander : <span id="modal-star-name"></span></h3>
+                    <p id="modal-star-price" class="text-amber-500 font-black text-sm mt-0.5"></p>
+                </div>
+            </div>
+
+            <form id="booking-form" onsubmit="processFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-1">Pour qui est ce message ?</label>
+                    <input type="text" id="form-recipient" required placeholder="Ex: Mon ami Ibrahima" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-1">Instructions pour la star</label>
+                    <textarea id="form-instructions" required rows="4" placeholder="Ex: C'est pour son anniversaire, il est fan de toi depuis toujours ! Dis-lui de rester fort..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 transition text-sm"></textarea>
+                </div>
+
+                <div class="bg-slate-900/50 rounded-xl p-3 border border-slate-700/60 text-xs text-slate-400 space-y-1">
+                    <p class="flex justify-between"><span class="font-medium text-slate-300">Délai garanti :</span> <span>48 Heures</span></p>
+                    <p class="flex justify-between"><span class="font-medium text-slate-300">Format :</span> <span>Vidéo MP4 Haute Définition</span></p>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-4 rounded-xl shadow-lg transition">
+                    Confirmer et réserver
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12 mt-20 text-sm text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                <span class="text-xl font-bold text-white tracking-wide">SamaStar</span>
+            </div>
+            <p>&copy; 2026 SamaStar - African Celebrity Platform</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition">Conditions</a>
+                <a href="#" class="hover:text-white transition">Confidentialité</a>
+                <a href="#" class="hover:text-white transition">Contact</a>
+                <a href="#" class="hover:text-white transition">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client-Side Engine Application Logic Scripts -->
+    <script>
+        // Exactly mirroring dataset elements found inside user attachment data layout
+        const SAMA_STARS_DB = [
+            { id: 1, name: "Modou Lô", category: "Lutte", tags: "Lutte Sénégalaise", price: "25 000" },
+            { id: 2, name: "Balla Gaye 2", category: "Lutte", tags: "Lutte Sénégalaise", price: "30 000" },
+            { id: 3, name: "Siteu", category: "Lutte", tags: "Lutte Sénégalaise", price: "20 000" },
+            { id: 4, name: "Ama Baldé", category: "Lutte", tags: "Lutte Sénégalaise", price: "20 000" },
+            { id: 5, name: "Wally Seck", category: "Musique", tags: "Musique", price: "15 000" },
+            { id: 6, name: "Viviane Chidid", category: "Musique", tags: "Musique", price: "15 000" },
+            { id: 7, name: "Pape Diouf", category: "Musique", tags: "Musique", price: "10 000" },
+            { id: 8, name: "Ousmane Sonko", category: "Politique", tags: "Politique", price: "50 000" }
+        ];
+
+        let activeCategoryFilter = 'all';
+        let targetedStarObject = null;
+        let runningOrdersStorage = [];
+
+        // Dynamic Native Render Loop DOM Insertion Engine
+        function renderCatalogueGrid(stars) {
+            const container = document.getElementById('stars-container');
+            container.innerHTML = '';
+
+            stars.forEach(star => {
+                // Get safe short string initials for placeholder card look
+                const initials = star.name.split(' ').map(n => n[0]).join('');
+                
+                const cardElement = document.createElement('div');
+                cardElement.className = "bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden flex flex-col justify-between p-4 group hover:border-amber-500/50 transition duration-200";
+                
+                cardElement.innerHTML = `
+                    <div>
+                        <!-- Profile Placeholder mimicking original attachment branding -->
+                        <div class="w-full aspect-square bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl mb-4 flex flex-col items-center justify-center relative border border-slate-700 p-2 text-center">
+                            <span class="text-slate-500 uppercase tracking-widest text-[9px] font-bold block absolute top-3 bg-slate-950/40 px-2 py-0.5 rounded-md">${star.tags}</span>
+                            <div class="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center font-black text-amber-500 text-xl shadow-inner mb-2 group-hover:scale-105 transition duration-200">${initials}</div>
+                            <h4 class="font-extrabold text-white text-base leading-tight">${star.name}</h4>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-slate-400 font-medium">Tarif unique</span>
+                            <span class="text-xl font-black text-amber-500">${star.price} <span class="text-xs font-bold text-slate-400">FCFA</span></span>
+                        </div>
+                        <button onclick="triggerBookingModal(${star.id})" class="w-full bg-slate-700 hover:bg-amber-500 text-white hover:text-slate-950 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition">
+                            Commander
+                        </button>
+                    </div>
+                `;
+                container.appendChild(cardElement);
+            });
+        }
+
+        // Filter Logic Methods
+        function filterCategory(categoryName) {
+            activeCategoryFilter = categoryName;
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition";
+                if(btn.textContent.toLowerCase().includes(categoryName.toLowerCase()) || (categoryName === 'all' && btn.textContent === 'VOIR TOUT')) {
+                    btn.className = "cat-btn bg-amber-500 text-slate-950 px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap transition";
+                }
+            });
+
+            executeCombinedFilters();
+        }
+
+        function filterCatalog() {
+            executeCombinedFilters();
+        }
+
+        function executeCombinedFilters() {
+            const query = document.getElementById('catalog-search').value.toLowerCase();
+            const dataset = SAMA_STARS_DB.filter(item => {
+                const matchesCategory = (activeCategoryFilter === 'all') || (item.category === activeCategoryFilter);
+                const matchesSearch = item.name.toLowerCase().includes(query) || item.tags.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+            renderCatalogueGrid(dataset);
+        }
+
+        // Navigation Transitions Engine 
+        function showSection(targetSectionId) {
+            const homeEl = document.getElementById('home-section');
+            const dashboardEl = document.getElementById('dashboard-section');
+
+            if(targetSectionId === 'home') {
+                homeEl.classList.remove('hidden');
+                dashboardEl.classList.add('hidden');
+            } else {
+                homeEl.classList.add('hidden');
+                dashboardEl.classList.remove('hidden');
+                buildDashboardOrdersView();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToCatalogue() {
+            document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Action Controllers
+        function triggerBookingModal(starId) {
+            targetedStarObject = SAMA_STARS_DB.find(star => star.id === starId);
+            const initials = targetedStarObject.name.split(' ').map(n => n[0]).join('');
+
+            document.getElementById('modal-avatar-fallback').textContent = initials;
+            document.getElementById('modal-star-name').textContent = targetedStarObject.name;
+            document.getElementById('modal-star-tag').textContent = targetedStarObject.tags;
+            document.getElementById('modal-star-price').textContent = `${targetedStarObject.price} FCFA`;
+            
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+            targetedStarObject = null;
+        }
+
+        // Form Process Checkout Processing Simulation
+        function processFormSubmit(e) {
+            e.preventDefault();
+
+            const orderPayload = {
+                uid: 'SAMA-' + Math.floor(10000 + Math.random() * 90000),
+                star: targetedStarObject,
+                recipient: document.getElementById('form-recipient').value,
+                notes: document.getElementById('form-instructions').value,
+                timestamp: 'En attente (Max 48h)'
+            };
+
+            runningOrdersStorage.unshift(orderPayload);
+            updateBadgeUI();
+            closeModal();
+            showSection('dashboard');
+        }
+
+        function updateBadgeUI() {
+            const badge = document.getElementById('order-badge');
+            if(runningOrdersStorage.length > 0) {
+                badge.textContent = runningOrdersStorage.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function buildDashboardOrdersView() {
+            const container = document.getElementById('orders-list-wrapper');
+            const emptyState = document.getElementById('empty-dashboard-state');
+            
+            // Clear existing rendered dynamic cards safely
+            document.querySelectorAll('.rendered-order-card').forEach(el => el.remove());
+
+            if(runningOrdersStorage.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            runningOrdersStorage.forEach(order => {
+                const card = document.createElement('div');
+                card.className = "rendered-order-card bg-slate-800 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between space-y-4";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">
+                                ${order.timestamp}
+                            </span>
+                            <h4 class="font-extrabold text-lg mt-2 text-white">Message de ${order.star.name}</h4>
+                            <p class="text-sm text-slate-400 mt-1"><span class="text-slate-500 font-bold">Pour :</span> ${order.recipient}</p>
+                        </div>
+                        <div class="text-right text-xs text-slate-500 font-mono">${order.uid}</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700/60 p-3 rounded-xl text-xs text-slate-300 italic">
+                        "${order.notes}"
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-700/50 text-xs">
+                        <span class="text-slate-400">Montant payé :</span>
+                        <span class="font-black text-amber-500 text-sm">${order.star.price} FCFA</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize Native Hydration Grid Loader
+        renderCatalogueGrid(SAMA_STARS_DB);
+    </script>
+</body>
+</html>
